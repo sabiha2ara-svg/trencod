@@ -34,4 +34,4 @@ const b=document.getElementById('check'),s=document.getElementById('status');b.o
         return Response(body,mimetype='application/xml')
     @app.get('/robots.txt')
     def robots():
-        return Response('User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /healthz\n'+('Sitemap: '+base()+'/sitemap.xml\n' if base() else ''),mimetype='text/plain')
+        return Response('User-agent: *\nAllow: /\nDisallow: /api/\nAllow: /api/me$\nAllow: /api/explore\nDisallow: /healthz\n'+('Sitemap: '+base()+'/sitemap.xml\n' if base() else ''),mimetype='text/plain')
